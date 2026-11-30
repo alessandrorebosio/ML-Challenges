@@ -25,6 +25,7 @@
 - **Forbidden**:
   - **Modifying the architecture of the base network** (MobileNet V1), or using a different network or a different version of MobileNet (resolution other than 128, width multiplier other than 0.5).
   - **Ensembles of models of any kind** (e.g. averaging the outputs of several networks, of several training runs or of several checkpoints, or any other multiclassifier): the only model must be the single neural network made of MobileNet V1 with optional additional layers.
+  - **Test-time augmentation**, i.e. applying variations to an image during inference and averaging their probabilities to obtain the final one: each test image is classified with a single forward pass of the network.
   - **External images** in the training set, i.e. expanding the dataset with images that do not come from the provided one (the test images are included).
 - **Data Leakage Rule**: Fit any preprocessing strictly on the training set. Apply to the test set only the transformations learned/defined on the training set. Data augmentation must be applied to the training images only, never to the validation or test images.
 
