@@ -31,7 +31,9 @@
 ## Datasets
 Images of dogs and cats collected by students of this course. The same dataset supports a binary problem (dog vs cat) and a multiclass problem (single animal). **This challenge uses only the multiclass problem**: the binary problem is to be ignored.
 
-- Train: image list `MulticlassTrainingSet.txt`, with the images in `DBs/CaniGatti_ML18_Es8_2020`. Class names (12 classes, one per animal) are in `DBs/CaniGatti_ML18_Es8_2020/MulticlassLabels.txt`.- Test: image list `MulticlassTestSet.txt`, **without labels**. It contains the same patterns as the test set of the binary problem, but the task is different (12 classes instead of 2).
+- Train: image list `MulticlassTrainingSet.txt`, with the images in `DBs/CaniGatti_ML18_Es8_2020`. Class names (12 classes, one per animal) are in `DBs/CaniGatti_ML18_Es8_2020/MulticlassLabels.txt`.
+- Test: image list `MulticlassTestSet.txt`, **without labels**. It contains the same patterns as the test set of the binary problem, but the task is different (12 classes instead of 2).
+
 Images must be resized to 128x128 before being fed to the network.
 
 ## Output File Requirements
