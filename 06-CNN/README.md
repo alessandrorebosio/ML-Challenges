@@ -10,7 +10,7 @@
    - a training scheme in which only some layers are trained at different moments (`base_model.trainable`), e.g. head first, then fine-tuning of the whole network;
    - **data augmentation** (scale, rotation, translation, brightness changes, etc.), following the [official TensorFlow guide](https://www.tensorflow.org/tutorials/images/data_augmentation?hl=en#apply_augmentation_to_a_dataset), or applied directly on the NumPy images before creating the TF `Dataset`;
    - early stopping / saving the model of the epoch with the best validation accuracy.
-2. **Suggestion**: Hold out a stratified validation set from the training images (e.g. with `train_test_split`, `stratify=label_y`) to tune the hyperparameters, and use the confusion matrix to spot the confused animals. Once the configuration is chosen, retrain the single network and apply the same preprocessing (resizing to 128x128) to the test set. The threshold for full marks is an accuracy on the test set **greater than or equal to 90%**.
+2. **Suggestion**: Hold out a stratified validation set from the training images (e.g. with `train_test_split`, `stratify=label_y`) to tune the hyperparameters, and use the confusion matrix to spot the confused animals. Once the configuration is chosen, retrain the single network and apply the same preprocessing (resizing to 128x128) to the test set.
 
 ## Rules & Constraints
 - **Allowed Models**: **MobileNet V1 in its "small" version**, i.e. input resolution **128x128** and **width multiplier (alpha) 0.5**, with a custom final part (the layers added after the base network). The only model must be a **single neural network** composed of MobileNet V1 with optional additional layers.
