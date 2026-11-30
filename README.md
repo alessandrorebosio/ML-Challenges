@@ -6,7 +6,8 @@ Machine Learning exercises, organized in challenges that share a single dataset 
 - `02-PetClassification`: cat vs dog image classification with HOG features and a multi-resolution SVC ensemble;
 - `03-Regression`: next-hour power forecasting for a photovoltaic plant with an ensemble of tree-based regressors;
 - `04-Clustering`: speaker recognition from MFCCs with one Gaussian Mixture Model per speaker;
-- `05-NeuralNetworks`: spoken digit recognition from MFCCs with an ensemble of MLPs (TensorFlow / Keras).
+- `05-NeuralNetworks`: spoken digit recognition from MFCCs with an ensemble of MLPs (TensorFlow / Keras);
+- `06-CNN`: identification of 12 individual dogs and cats with a fine-tuned MobileNet V1 (TensorFlow / Keras).
 
 ## Structure
 
@@ -15,6 +16,7 @@ ML-Challenges/
 ├── DBs/                      # datasets shared by all challenges
 │   ├── PenDigits/            # 01-kNN&SVM
 │   ├── CaniGatti_ML18/       # 02-PetClassification
+│   ├── CaniGatti_ML18_Es8_2020/  # 06-CNN
 │   ├── SolarPark/            # 03-Regression
 │   └── AudioDigits_ML26_27/  # 04-Clustering, 05-NeuralNetworks
 ├── NN-Name/                  # one folder per challenge
@@ -44,6 +46,19 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
+
+## GPU (optional)
+
+`requirements.txt` installs TensorFlow for the CPU, which works everywhere (Intel, AMD and Apple Silicon processors). To train on a GPU, install the plugin of its vendor in the same `.venv`:
+
+| Hardware | System | Package |
+| --- | --- | --- |
+| Apple Silicon, AMD GPU on a Mac | macOS | `tensorflow-metal` |
+| NVIDIA | Linux, Windows with WSL2 | `tensorflow[and-cuda]` |
+| AMD | Linux | `tensorflow-rocm` (from AMD's ROCm repository) |
+| Intel GPU | Linux | `intel-extension-for-tensorflow[xpu]` |
+
+Each plugin supports only some TensorFlow versions: check that it is compatible with the one in `requirements.txt` before installing it. The `06-CNN` notebook uses the accelerator automatically if TensorFlow sees one, otherwise the CPU (`device = 'cpu'` in its `Setup` cell forces the CPU). With the same seed, CPU and GPU give slightly different results.
 
 Use `deactivate` to leave the virtual environment; to activate it again, run `source .venv/bin/activate` from the root.
 
@@ -75,15 +90,17 @@ Paths are relative to the notebook's `src/` folder, which is the default working
 | `03-Regression` | `Es5Predictions.txt` |
 | `04-Clustering` | `Es6Predictions.txt` |
 | `05-NeuralNetworks` | `Es7Predictions.txt` |
+| `06-CNN` | `Es8Predictions.txt` |
 
 All notebooks share the same structure: `Setup` (imports and configuration), `Helper Functions`, `Data Loading`, `Model`, `Model Evaluation` (cross-validation) and `Prediction and Export`.
 
-In `02-PetClassification` the first run is slower, because the loaded and resized images are cached in `02-PetClassification/Experiments/`.
+In `02-PetClassification` the first run is slower, because the loaded and resized images are cached in `02-PetClassification/Experiments/`. The same happens in `06-CNN`, which also saves the best model checkpoint in `06-CNN/Experiments/`.
 
 ## Ignored files
 
 - predictions (`*.txt` outside `DBs/`);
-- joblib caches (`Experiments/`);
+- joblib caches and model checkpoints (`Experiments/`, `*.keras`, `*.h5`);
+- submission archives (`*.zip`);
 - the virtual environment (`.venv/`) and system/editor files.
 
 ## Quick environment check
