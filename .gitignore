@@ -1,8 +1,9 @@
-# Ignore macOS system files
+# macOS system files
 .DS_Store
 
-# Ignore Visual Studio Code configuration folder
+# Editors
 .vscode/
+.idea/
 
 # Python virtual environment
 .venv/
@@ -13,15 +14,18 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Ignore solution file
-*.txt
+# Jupyter
+.ipynb_checkpoints/
 
-# Keep the shared datasets tracked
+# Predictions (EsNPredictions.txt): every .txt except the datasets and the requirements
+*.txt
 !DBs/**/*.txt
 !requirements.txt
 
-# joblib caches of the experiments
+# Experiment outputs: joblib caches and model checkpoints
 Experiments/
+*.keras
+*.h5
 
-# Jupyter
-.ipynb_checkpoints/
+# Submission archives
+*.zip
