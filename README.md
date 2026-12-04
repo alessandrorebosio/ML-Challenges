@@ -92,9 +92,9 @@ Paths are relative to the notebook's `src/` folder, which is the default working
 | `05-NeuralNetworks` | `Es7Predictions.txt` |
 | `06-CNN` | `Es8Predictions.txt` |
 
-All notebooks share the same structure: `Setup` (imports and configuration), `Helper Functions`, `Data Loading`, `Model`, `Model Evaluation` (cross-validation) and `Prediction and Export`.
+All notebooks share the same structure: `Setup` (imports and configuration), `Helper Functions`, `Data Loading`, `Model`, `Model Evaluation` (cross-validation) and `Prediction and Export`. `06-CNN` adds an `Error Analysis` section (confusion matrix, misclassified images, Grad-CAM) before the export.
 
-In `02-PetClassification` the first run is slower, because the loaded and resized images are cached in `02-PetClassification/Experiments/`. The same happens in `06-CNN`, which also saves the best model checkpoint in `06-CNN/Experiments/`.
+In `02-PetClassification` the first run is slower, because the loaded and resized images are cached in `02-PetClassification/Experiments/`.
 
 ## Ignored files
 
